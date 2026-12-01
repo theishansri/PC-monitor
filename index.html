@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Resource Watch</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <p class="eyebrow">WINDOWS RESOURCE MONITOR</p>
+          <h1>PC Resource Watch</h1>
+          <p class="subtitle">See which running apps are putting sustained pressure on your PC.</p>
+        </div>
+        <div class="live"><span class="live-dot"></span><span id="live-status">Starting monitor</span></div>
+      </header>
+
+      <section class="summary" aria-label="Monitoring summary">
+        <article class="summary-card">
+          <span class="summary-label">Processes</span>
+          <strong id="process-count">—</strong>
+          <span class="summary-note">currently running</span>
+        </article>
+        <article class="summary-card attention-card">
+          <span class="summary-label">Need attention</span>
+          <strong id="attention-count">—</strong>
+          <span class="summary-note">high resource use</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">CPU signal</span>
+          <strong id="cpu-limit">—</strong>
+          <span class="summary-note">sustained for 15 seconds</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Memory signal</span>
+          <strong id="memory-limit">—</strong>
+          <span class="summary-note">working memory threshold</span>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Running apps and processes</h2>
+            <p>CPU is normalized to total CPU capacity. Memory is the process working set.</p>
+          </div>
+          <span id="last-updated" class="updated">Waiting for first sample</span>
+        </div>
+        <div id="monitor-error" class="error-banner" role="status" hidden></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Process</th>
+                <th scope="col">CPU</th>
+                <th scope="col">Memory</th>
+                <th scope="col">Instances</th>
+                <th scope="col">Signal</th>
+              </tr>
+            </thead>
+            <tbody id="process-list">
+              <tr><td class="empty" colspan="5">Collecting process data…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="maintenance">
+        <article class="panel maintenance-card">
+          <div>
+            <p class="eyebrow">SAFE CLEANUP</p>
+            <h2>Old temporary files</h2>
+            <p>Preview files in your user Temp folder that are older than 7 days. Browser caches, Downloads, Windows files, and active files are left alone.</p>
+          </div>
+          <div class="cleanup-actions">
+            <button id="scan-cleanup" class="secondary-button" type="button">Scan temporary files</button>
+            <button id="run-cleanup" class="primary-button" type="button" disabled>Clean scanned files</button>
+          </div>
+          <p id="cleanup-status" class="cleanup-status" role="status">Nothing is deleted until you scan and confirm.</p>
+        </article>
+
+        <article class="panel maintenance-card startup-card">
+          <div>
+            <p class="eyebrow">SLOW STARTUP</p>
+            <h2>Review apps that launch at sign-in</h2>
+            <p>Disable only apps you recognize and do not need immediately. Keep security tools and hardware drivers enabled; restart to compare startup time.</p>
+          </div>
+          <button id="open-startup-settings" class="secondary-button" type="button">Open Startup Apps settings</button>
+          <p id="startup-settings-status" class="cleanup-status" role="status"></p>
+        </article>
+      </section>
+
+      <section class="settings panel">
+        <div>
+          <h2>Background behavior</h2>
+          <p>Closing this window hides it in the system tray; monitoring continues until you quit from the tray menu.</p>
+        </div>
+        <label class="startup-option">
+          <input id="startup-toggle" type="checkbox" disabled>
+          <span>Launch at Windows sign-in</span>
+        </label>
+      </section>
+      <p id="startup-help" class="startup-help">Sign-in startup is available after installing the Windows app.</p>
+      <footer>Resource use is an indicator, not proof that an app is the only cause of a slowdown.</footer>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>
